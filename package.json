@@ -1,0 +1,37 @@
+{
+  "name": "dsh-farm-session-policy",
+  "version": "0.1.0",
+  "description": "DeepSeek session-log upload and size policy for the farm profiles",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarioCodarin/dsh-farm-session-policy.git"
+  },
+  "files": [
+    "patches",
+    "README.md",
+    "LICENSE",
+    "scripts"
+  ],
+  "scripts": {
+    "test": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.0"
+  },
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "patches/session-log.yml"
+      ]
+    }
+  },
+  "farmPlugin": {
+    "kind": "config",
+    "generated": true
+  }
+}

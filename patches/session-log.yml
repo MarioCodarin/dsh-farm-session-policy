@@ -1,0 +1,4 @@
+- id: session-log-deepseek
+  config:
+    enabled: false
+    maxBytes: 8388608
