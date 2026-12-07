@@ -7,10 +7,14 @@ This configuration-only bundle owns one harness concern and can be added or remo
 ## Install
 
 ```sh
-dsh plugin --profile <profile> add ./farm-session-policy
+# from a standalone clone of this package
+dsh plugin --profile <profile> add .
+
+# from the monorepo root
+dsh plugin --profile <profile> add ./plugins/farm-session-policy
 ```
 
-Or link it from this checkout and list `dsh-farm-session-policy` in `dsh.profile.bundles`.
+Roster packages also require `dsh-deepseek-farm` in the same profile.
 
 ## Generated files
 
