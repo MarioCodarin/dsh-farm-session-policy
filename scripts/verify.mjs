@@ -9,7 +9,9 @@ if (!Array.isArray(patches) || patches.length === 0) {
   throw new Error('manifest has no dsh.bundle.patch list')
 }
 for (const relative of patches) {
-  const patch = YAML.parse(readFileSync(join(root, relative), 'utf8'))
+  const patch = YAML.parse(readFileSync(join(root, relative), 'utf8'), {
+    customTags: [{ tag: 'tag:yaml.org,2002:js', resolve: (value) => value }],
+  })
   if (!Array.isArray(patch) || patch.length === 0) {
     throw new Error(`${relative} is not a non-empty patch list`)
   }
